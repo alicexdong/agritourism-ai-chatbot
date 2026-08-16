@@ -50,3 +50,6 @@ agritourism_app/models/fine_tuned_bert/
 # Terminal outputs and scratch files
 Terminal Saved Output.txt
 test_claude.py
+
+# Allow the example template (contains no real secrets)
+!.env.example
