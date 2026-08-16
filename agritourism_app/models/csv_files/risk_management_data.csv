@@ -1,0 +1,11 @@
+Activity_Type,Visitor_Count,Risk_Severity,Risk_Likelihood,Risk_Score,Mitigation_Strategies,Mitigation_Effectiveness,Recommended_Practices
+Hayride,200,4:Major,4:Likely,16,Regular Inspections,4:Highly Effective,Increase the frequency of inspections during peak hours to address high visitor volume and ensure equipment safety.
+Farm Tour,50,3:Moderate,3:Moderate,9,Safety Training,4:Highly Effective,Enhance safety protocols by conducting visitor briefings and regular staff training to reduce the likelihood of incidents.
+Petting Zoo,150,3:Moderate,4:Likely,12,Strict Hygiene,4:Highly Effective,Strengthen hygiene practices by increasing sanitation frequency and providing additional handwashing stations.
+Workshop,30,1:Negligible,1:Remote,1,Safety Manual,3:Moderately Effective,Maintain a detailed safety manual and ensure all attendees are briefed on emergency procedures before workshops.
+Corn Maze,300,3:Moderate,3:Moderate,9,Daily Monitoring,3:Moderately Effective,"Introduce additional monitoring measures during peak visitor times, such as hiring temporary staff for crowd management."
+Festival,400,4:Major,3:Moderate,12,First Aid,3:Moderately Effective,Implement a detailed first aid response plan and deploy additional medical personnel during large-scale festivals.
+Cooking Class,25,3:Moderate,3:Moderate,9,Staff Training,4:Highly Effective,Offer refresher training sessions for staff to improve response times and reduce potential cooking-related incidents.
+Wine Tasting,80,2:Minor,1:Remote,2,Inspection Logs,3:Moderately Effective,Schedule routine inspection logs and introduce pre-event safety assessments for wine-tasting activities.
+Horse Riding,100,4:Major,4:Likely,16,Visitor Limits,4:Highly Effective,Restrict the number of riders per session and provide safety gear to reduce the likelihood of horseback riding injuries.
+Photography,60,1:Negligible,2:Unlikely,2,Signage,2:Minimally Effective,Install clear warning signage and ensure equipment is checked before photography workshops involving complex setups.

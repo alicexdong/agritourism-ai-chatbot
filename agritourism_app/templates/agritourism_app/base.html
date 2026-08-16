@@ -1,0 +1,202 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Agritourism Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 1px 10px;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333;
+        }
+
+        nav ul li {
+            float: left;
+        }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        nav ul li a:hover {
+            background-color: #111;
+        }
+
+        main {
+            padding: 15px;
+        }
+
+        .chatbot {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            max-width: 1500px;
+            margin: 1px auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 5px;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chatbot h3 {
+            text-align: center;
+            margin-bottom: 0px;
+            color: #020202;
+        }
+
+        .chat-window {
+            height: 280px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .message {
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background-color: #d9fdd3;
+            align-self: flex-end;
+            text-align: right;
+        }
+
+        .message.bot {
+            background-color: #f1f1f1;
+            align-self: flex-start;
+            text-align: left;
+        }
+
+        #chat-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #chat-form input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        #chat-form button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #chat-form button:hover {
+            background-color: #45a049;
+        }
+
+        .help-text {
+            font-size: 16px;
+            color: #040404f7;
+            margin-bottom: 0px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AI-Powered Agritourism Chatbot</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'business_plan' %}">Business Plan</a></li>
+            <li><a href="{% url 'marketing_strategy' %}">Marketing Strategy</a></li>
+            <li><a href="{% url 'risk_management' %}">Risk Management</a></li>
+            <li><a href="{% url 'compliance_check' %}">Compliance Check</a></li>
+            <li><a href="{% url 'impact_assessment' %}">Impact Assessment</a></li>
+        </ul>
+    </nav>
+    <main>  
+        <p>
+            Use AI and machine learning to plan, market, manage risks, check compliance, and assess impacts for your agritourism business. 
+            Select a module above to get started or enter your question in the Chatbot below to see a response.
+            Share your feedback! Click to take <a href="https://colostate.az1.qualtrics.com/jfe/form/SV_9srvapgjIWJpDaC">Pre-Use Survey</a> and <a href="https://colostate.az1.qualtrics.com/jfe/form/SV_2bfLS1SQw7ThkFM">Post-Use Survey</a> to help improve the Chatbot. 
+        </p>
+
+        <!-- Chatbot -->
+        <div class="chatbot">
+            
+            
+            <!-- Help Text -->
+            <p class="help-text">Please enter your question about agritourism. For example, how to manage risks on my farm? What marketing strategies can I use?
+            </p>
+
+            <div class="chat-window" id="chat-window">
+                <!-- Dynamic Chat Messages -->
+                {% for message in messages %}
+                    <div class="message {{ message.type }}">{{ message.text|linebreaks }}</div>
+                {% endfor %}
+            </div>
+
+            <!-- Input Form -->
+            <form method="post" id="chat-form" action="{% url 'chatbot' %}">
+                {% csrf_token %}
+                <input type="text" name="user_input" placeholder="Type your question here..." required>
+                <button type="submit">Ask</button>
+            </form>
+
+            <p class="help-text">As this is an experimental Chatbot, please note that responses may not always be perfect. This Chatbot is for research and educational purposes only, not for profit.
+            </p>
+        </div>
+
+    </main>
+    <footer>
+        <p>AI Engineer: Xue "Alice" Dong, Colorado State University Extension Regional Specialist, alice.dong@colostate.edu</p>
+        <p>This work was supported by the Western Rural Development Center, project award no. 2023-51150-43839, from the U.S. Department of Agriculture’s National Institute of Food and Agriculture (Sep. 2025 – Aug. 2026), and by a grant from the CSU Extension Food Systems Program and Research Unit (Oct. 2024 – Jun. 2025).</p>
+        <p>&copy; 2025 AI-Powered Agritourism Chatbot</p>
+    </footer>
+</body>
+</html>

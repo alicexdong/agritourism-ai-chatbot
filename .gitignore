@@ -1,0 +1,52 @@
+# Secrets - NEVER commit these
+.env
+*.env
+.env.*
+
+# Virtual environment
+myenv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/media/
+local_settings.py
+
+# Model weights (too large for GitHub)
+agritourism_app/models/fine_tuned_bert/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.h5
+*.ckpt
+
+# Backups and editor files
+*.backup
+*.bak
+*.swp
+*~
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Terminal outputs and scratch files
+Terminal Saved Output.txt
+test_claude.py
